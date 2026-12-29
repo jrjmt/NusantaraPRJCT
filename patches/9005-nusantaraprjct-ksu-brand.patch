@@ -1,0 +1,16 @@
+# 9005 - NusantaraPRJCT deep branding: boot dmesg banner (kernelsu_init).
+# Log string only — driver semantics and manager matching remain unchanged.
+# Upstream credits intact (KernelSU fork, KSU_VERSION & package name unchanged).
+diff --git a/KernelSU/kernel/core/init.c b/KernelSU/kernel/core/init.c
+index 998fbf7..afa3e53 100644
+--- a/KernelSU/kernel/core/init.c
++++ b/KernelSU/kernel/core/init.c
+@@ -78,7 +78,7 @@ module_param_named(norc, ksu_no_custom_rc, bool, 0);
+ 
+ int __init kernelsu_init(void)
+ {
+-    pr_info("welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_PACKAGE_NAME "\n");
++    pr_info("NusantaraPRJCT Kernel by JR || welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_PACKAGE_NAME "\n");
+ #ifdef CONFIG_KSU_DEBUG
+     pr_alert("*************************************************************");
+     pr_alert("**     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **");

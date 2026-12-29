@@ -1,0 +1,94 @@
+name: sync-droidspaces
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: sync-droidspaces
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: sync DroidSpaces requirements + kABI patch hash
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout CI repository
+        uses: actions/checkout@v4
+
+      - name: Clone DroidSpaces OSS (HEAD)
+        run: git clone --depth 1 https://github.com/ravindu644/droidspaces-oss upstream-ds
+
+      - name: Extract GKI requirements + kABI patch hash
+        id: sync
+        run: python3 .github/scripts/droidspaces_sync.py
+
+      - name: Commit updated requirements + dispatch build
+        if: steps.sync.outputs.requirements_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add configs/droidspaces.requirements configs/droidspaces.source
+          git commit -m "sync(droidspaces): GKI requirements from upstream ${{ steps.sync.outputs.upstream_sha }}"
+          git push
+          echo "Requirements changed -> dispatching build"
+          gh workflow run build-kernel.yml --ref main
+          {
+            echo "### DroidSpaces Sync"
+            echo "- Upstream: \`${{ steps.sync.outputs.upstream_sha }}\`"
+            echo "- Requirements: ${{ steps.sync.outputs.requirements_count }} symbols"
+            echo "- Action: committed + dispatched build"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open issue if upstream kABI patch changed
+        if: steps.sync.outputs.patch_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE="DroidSpaces upstream kABI patch changed — review patches/9001"
+          EXIST=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXIST" ]; then
+            echo "Issue already open: #$EXIST"
+            exit 0
+          fi
+          cat > issue-body.md <<EOF
+          DroidSpaces' SYSVIPC kABI patch has changed upstream.
+
+          - Upstream: \`${{ steps.sync.outputs.upstream_sha }}\`
+          - File: \`Documentation/resources/kernel-patches/GKI/below-kernel-6.12/001.GKI-below-6.12-fix_sysvipc_kabi_6_7_8.patch\`
+          - New hash recorded in \`configs/droidspaces.source\`
+
+          **Why is this not auto-applied?** \`patches/9001\` in this repository uses padding slots 6–8 to preserve vendor struct offsets in \`jrjmt/linux\` (\`main\`). Overwriting it automatically could shift vendor struct offsets and cause a bootloop.
+
+          **Required actions:**
+          1. Compare the new upstream patch against \`patches/9001\`.
+          2. Adjust padding slot numbers if the tree layout changed.
+          3. Test with: \`git apply --check patches/9001*.patch\` against \`jrjmt/linux\`.
+          4. Push changes -> CI will build and release automatically.
+
+          Close this issue once the local patch is updated.
+          EOF
+          gh issue create --title "$TITLE" --body-file issue-body.md
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Sync Result"
+            echo "- Requirements changed: \`${{ steps.sync.outputs.requirements_changed }}\`"
+            echo "- kABI patch changed: \`${{ steps.sync.outputs.patch_changed }}\`"
+            echo "- Upstream SHA: \`${{ steps.sync.outputs.upstream_sha }}\`"
+            echo "- Requirements count: \`${{ steps.sync.outputs.requirements_count }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
