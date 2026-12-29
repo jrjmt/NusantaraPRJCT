@@ -278,7 +278,7 @@ def main() -> None:
         "```bash",
         f"sha256sum {zip_path.name}   # must match the Checksum block below",
         f"unzip -p {zip_path.name} anykernel.sh | grep kernel.string",
-        "#   -> kernel.string=NusantaraPRJCT Kernel byJR",
+        "#   -> kernel.string=NusantaraPRJCT Kernel by JR",
         "```",
         "",
         "AK3 device-check: `oriole` / `raven` / `bluejay` — other devices are rejected.",

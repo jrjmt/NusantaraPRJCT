@@ -208,8 +208,8 @@ jobs:
         run: |
           set -euo pipefail
           AK=kernel/AnyKernel3/anykernel.sh
-          sed -i 's|^kernel.string=.*|kernel.string=NusantaraPRJCT Kernel by jrjmt|' "$AK"
-          test "$(grep -c '^kernel.string=NusantaraPRJCT Kernel by jrjmt$' "$AK")" = 1 \
+          sed -i 's|^kernel.string=.*|kernel.string=NusantaraPRJCT Kernel by JR|' "$AK"
+          test "$(grep -c '^kernel.string=NusantaraPRJCT Kernel by JR$' "$AK")" = 1 \
             || { echo "::error::Failed to set kernel.string"; exit 1; }
           for d in oriole raven bluejay; do
             grep -qE "^device\.name[0-9]+=${d}$" "$AK" \
