@@ -204,6 +204,32 @@ jobs:
           done
           grep -E '^(CONFIG_ANDROID_KABI_RESERVE|CONFIG_KSU|CONFIG_KSU_SUSFS)=' "$DEFCONFIG"
 
+      - name: Apply compile-time optimizations (configs/nusantara_opt.config)
+        run: |
+          set -euo pipefail
+          DEFCONFIG=kernel/arch/arm64/configs/raviole_defconfig
+          OPT=configs/nusantara_opt.config
+          [ -f "$OPT" ] || { echo "::error::$OPT is missing"; exit 1; }
+          while IFS= read -r line; do
+            case "$line" in
+              "" ) continue ;;
+              "# CONFIG_"*" is not set" )
+                sym="${line#\# }"
+                sym="${sym%% *}"
+                sed -i "/^${sym}=/d; /^# ${sym} is not set$/d" "$DEFCONFIG"
+                printf '%s\n' "$line" >> "$DEFCONFIG"
+                ;;
+              "#"* ) continue ;;
+              CONFIG_* )
+                sym="${line%%=*}"
+                sed -i "/^${sym}=/d; /^# ${sym} is not set$/d" "$DEFCONFIG"
+                printf '%s\n' "$line" >> "$DEFCONFIG"
+                ;;
+            esac
+          done < "$OPT"
+          echo "=== Applied nusantara_opt.config ==="
+          grep -E '^(CONFIG_TCP_CONG_BBR|CONFIG_DEFAULT_TCP_CONG|CONFIG_DEFAULT_NET_SCH|CONFIG_NET_SCH_CAKE|CONFIG_LRU_GEN_ENABLED|CONFIG_MPTCP|CONFIG_NTFS3_FS|CONFIG_USB_RTL8152|CONFIG_USB_NET_AX88179_178A|CONFIG_JOYSTICK_XPAD_FF|CONFIG_HZ_250)=|^# CONFIG_RCU_LAZY_DEFAULT_OFF is not set$' "$DEFCONFIG" || true
+
       - name: Branding + AnyKernel3 safety guards
         run: |
           set -euo pipefail
@@ -254,6 +280,23 @@ jobs:
             echo "ABI-VENDOR: CFS_BANDWIDTH/CGROUP_PIDS must remain disabled"; failed=1
           fi
           [ "$failed" -eq 0 ] || exit 1
+          for opt in \
+            'CONFIG_DEFAULT_TCP_CONG="bbr"' \
+            'CONFIG_DEFAULT_NET_SCH="fq"' \
+            'CONFIG_NET_SCH_CAKE=y' \
+            'CONFIG_LRU_GEN_ENABLED=y' \
+            'CONFIG_MPTCP=y' \
+            'CONFIG_NTFS3_FS=y' \
+            'CONFIG_USB_RTL8152=y' \
+            'CONFIG_USB_NET_AX88179_178A=y' \
+            'CONFIG_JOYSTICK_XPAD_FF=y' \
+            'CONFIG_HZ_250=y'; do
+            grep -qE "^${opt}$" out/.config \
+              || echo "::warning::Optimization not active in out/.config: ${opt}"
+          done
+          grep -qE '^CONFIG_RCU_LAZY_DEFAULT_OFF=y$' out/.config \
+            && echo "::warning::CONFIG_RCU_LAZY_DEFAULT_OFF is still enabled in out/.config" \
+            || true
           echo "=== Gate DroidSpaces + KSU + SUSFS OK ($(grep -cE '^CONFIG_' "$REQ") symbols) ==="
 
       - name: Package artifact + build metadata
