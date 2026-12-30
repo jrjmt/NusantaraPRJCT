@@ -1,12 +1,12 @@
 {
-  "run": 19,
-  "repo_sha": "77a7119476a2275b5e2413aadc7c36f84b2e05d0",
+  "run": 20,
+  "repo_sha": "8656976b22515b5071bc168adff7e60ec341eb9e",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "daec9e7503cd7a51ccb5d64b5306fa0a1ae81a0a",
+      "sha": "6656f3ef4967955213310467d9ace9319d9abc7b",
       "date": "2026-12-30",
-      "subject": "wl_cfg80211: add temporary pr_err debug in wl_cfg80211_attach"
+      "subject": "bcm4389: remove temporary Wi-Fi attach debug logs"
     },
     "ksu": {
       "sha": "31287f479db3279a5dd7284c832df190932755dc",
