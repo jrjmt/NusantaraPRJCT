@@ -1,17 +1,17 @@
 {
-  "run": 11,
-  "repo_sha": "ddea849ba9a4ab78f0d8cefaf420221ced25e5a1",
-  "event": "push",
+  "run": 12,
+  "repo_sha": "17d3cf83ad3cd7f39533a2e95d09e646b018d4a5",
+  "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "35a26aa5deddc2b545d9aa86ec0b198f31615329",
-      "date": "2026-12-29",
-      "subject": "wlan: bcm4389: add link_id parameter to wl_cfg80211_tdls_mgmt"
+      "sha": "c93d9ed02d313b6b22bbdefaebdb06e3070e32c8",
+      "date": "2026-12-30",
+      "subject": "selinux: define and declare missing fake_state"
     },
     "ksu": {
-      "sha": "15d8b9b7efc48f8df13fbd6324a4cdf2ee3def24",
+      "sha": "31287f479db3279a5dd7284c832df190932755dc",
       "date": "2026-12-30",
-      "subject": "selinux_hide: restore SUSFS-compatible implementation"
+      "subject": "susfs: update to latest gki-android14-6.1"
     },
     "scripts": {
       "sha": "e65f640122f94aa88b80b3cf012a1b1838b024e6",
@@ -25,7 +25,7 @@
     }
   },
   "susfs": "v2.4.0",
-  "ksu_version": "32790",
+  "ksu_version": "32788",
   "clang": "24.0.1",
   "localversion": "-NusantaraPRJCT",
   "patches": [
