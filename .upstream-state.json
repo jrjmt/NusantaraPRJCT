@@ -1,12 +1,12 @@
 {
-  "run": 13,
-  "repo_sha": "341e146471e92b26bea9b229e134912b4fcb77f9",
+  "run": 15,
+  "repo_sha": "34abde7653c1fa19639947916e6d4608c746a5aa",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "cc5a94bf0dc1248256fa11a447ecb3850d9abb90",
+      "sha": "ca6160d6dcf7f672fff596f705e4a6dd1a2eb5ca",
       "date": "2026-12-30",
-      "subject": "cpufreq: remove leftover duplicate down_write in cpufreq_policy_online"
+      "subject": "cpufreq: remove unused idx variable in __cpufreq_driver_target"
     },
     "ksu": {
       "sha": "31287f479db3279a5dd7284c832df190932755dc",
