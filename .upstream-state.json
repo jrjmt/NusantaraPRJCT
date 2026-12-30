@@ -1,12 +1,12 @@
 {
-  "run": 15,
-  "repo_sha": "34abde7653c1fa19639947916e6d4608c746a5aa",
+  "run": 16,
+  "repo_sha": "8140779f94e813ea7b6730f2bfdf12f7ac7bb371",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "ca6160d6dcf7f672fff596f705e4a6dd1a2eb5ca",
+      "sha": "ae20f7d68183f4916fd43881c1143ff29c2351e5",
       "date": "2026-12-30",
-      "subject": "cpufreq: remove unused idx variable in __cpufreq_driver_target"
+      "subject": "dhd: add temporary pr_err debug in dhd_attach"
     },
     "ksu": {
       "sha": "31287f479db3279a5dd7284c832df190932755dc",
