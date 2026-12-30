@@ -1,12 +1,12 @@
 {
-  "run": 12,
-  "repo_sha": "17d3cf83ad3cd7f39533a2e95d09e646b018d4a5",
+  "run": 13,
+  "repo_sha": "341e146471e92b26bea9b229e134912b4fcb77f9",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "c93d9ed02d313b6b22bbdefaebdb06e3070e32c8",
+      "sha": "cc5a94bf0dc1248256fa11a447ecb3850d9abb90",
       "date": "2026-12-30",
-      "subject": "selinux: define and declare missing fake_state"
+      "subject": "cpufreq: remove leftover duplicate down_write in cpufreq_policy_online"
     },
     "ksu": {
       "sha": "31287f479db3279a5dd7284c832df190932755dc",
