@@ -1,12 +1,12 @@
 {
-  "run": 16,
-  "repo_sha": "8140779f94e813ea7b6730f2bfdf12f7ac7bb371",
+  "run": 19,
+  "repo_sha": "77a7119476a2275b5e2413aadc7c36f84b2e05d0",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
-      "sha": "ae20f7d68183f4916fd43881c1143ff29c2351e5",
+      "sha": "daec9e7503cd7a51ccb5d64b5306fa0a1ae81a0a",
       "date": "2026-12-30",
-      "subject": "dhd: add temporary pr_err debug in dhd_attach"
+      "subject": "wl_cfg80211: add temporary pr_err debug in wl_cfg80211_attach"
     },
     "ksu": {
       "sha": "31287f479db3279a5dd7284c832df190932755dc",
@@ -59,6 +59,6 @@
     "KABI_PATCH_SHA256": "47fc945b2d73d9737d56c0f1c3a74cda0a95c30f9dc1b1abe546fa48940c4460",
     "REQUIREMENTS_COUNT": "20",
     "REQUIREMENTS_FILE": "configs/droidspaces.requirements",
-    "SYNCED_AT": "2026-12-26T08:14:04Z"
+    "SYNCED_AT": "2026-12-30T08:47:52Z"
   }
 }
