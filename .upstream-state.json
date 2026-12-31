@@ -1,6 +1,6 @@
 {
-  "run": 21,
-  "repo_sha": "86f97a720a89a61deeb727024a2e183610261ea1",
+  "run": 22,
+  "repo_sha": "5bcce9ceab4a2de6f9ed7fe4fbd522ea20dc35bc",
   "event": "workflow_dispatch",
   "components": {
     "kernel": {
@@ -9,8 +9,8 @@
       "subject": "bcm4389: remove temporary Wi-Fi attach debug logs"
     },
     "ksu": {
-      "sha": "31287f479db3279a5dd7284c832df190932755dc",
-      "date": "2026-12-30",
+      "sha": "0d52dd18b8bec91bd5c93865600fff79858a0c8d",
+      "date": "2026-12-31",
       "subject": "susfs: update to latest gki-android14-6.1"
     },
     "scripts": {
@@ -25,7 +25,7 @@
     }
   },
   "susfs": "v2.4.0",
-  "ksu_version": "32788",
+  "ksu_version": "32791",
   "clang": "24.0.1",
   "localversion": "-NusantaraPRJCT",
   "patches": [
