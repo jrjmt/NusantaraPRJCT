@@ -1,6 +1,6 @@
 {
-  "run": 2,
-  "repo_sha": "a172ebed297670a63822c791988e77f0fe2f0a44",
+  "run": 5,
+  "repo_sha": "d1c12fa01233888a231c5b00baab108f34d64bac",
   "event": "push",
   "components": {
     "kernel": {
@@ -9,9 +9,9 @@
       "subject": "arm64: drop KVM_NVHE_ALIAS(__lshrti3) for Clang 24"
     },
     "ksu": {
-      "sha": "11c5ff88ed5da6dde1ffef055335352a37c36ae6",
-      "date": "2026-12-31",
-      "subject": "New Crowdin updates (#1835)"
+      "sha": "20a76a1a9a4fd21ddb5b49f89079badc8da3a7ba",
+      "date": "2027-01-02",
+      "subject": "manager: improve external activity and recents handling"
     },
     "scripts": {
       "sha": "765552a5decf8b554443f6f7463907e2b4c7def7",
@@ -19,13 +19,13 @@
       "subject": "raviole: strip KPROBES/MODULES deps from KSU Kconfig and log on failure"
     },
     "ak3": {
-      "sha": "fc839d310846ff69df9d64b89301bf02f6710732",
-      "date": "2027-01-01",
-      "subject": "tools: Update magiskboot to fix generation of garbage boot images"
+      "sha": "f75ebffea748619bc3f94b6f4517976d0cfcf084",
+      "date": "2027-01-02",
+      "subject": "anykernel: update branding and vendor SPL"
     }
   },
   "susfs": "LKM (external)",
-  "ksu_version": "v3.5.0 (33808)",
+  "ksu_version": "v3.5.0 (33812)",
   "clang": "24.0.1",
   "localversion": "-NusantaraPRJCT",
   "patches": [
